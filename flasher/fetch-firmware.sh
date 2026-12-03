@@ -12,7 +12,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="${REPO:-Mesh-Chile/meshchile-msc-observer}"
-TAGS="${TAGS:-${TAG:-firmware-v1.16.0 firmware-v1.17.0 firmware-v1.17.1 firmware-v1.18.0}}"
+TAGS="${TAGS:-${TAG:-firmware-v1.16.0 firmware-v1.17.0 firmware-v1.17.1 firmware-v1.18.0 firmware-v1.18.0-bridge-exp1}}"
 DEST="$HERE/firmware"
 mkdir -p "$DEST"
 

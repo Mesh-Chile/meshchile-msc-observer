@@ -9,7 +9,9 @@ vía [ESP Web Tools](https://esphome.github.io/esp-web-tools/) (vendoreado, sin 
 
 0. **Versión** del firmware (selector arriba a la derecha): `v1.18.0` (última, por defecto),
    `v1.17.1`, `v1.17.0` o `v1.16.0` (la que corre buena parte de la red). Deep-link: `?v=v1.16.0`.
-1. Modelo: **A** (con Raspberry Pi / meshcoretomqtt) o **B** (WiFi nativo, sin Pi).
+1. Modelo: **A** (con Raspberry Pi / meshcoretomqtt), **B** (WiFi nativo, sin Pi) o **C**
+   (repetidor + observer + puente meshchan, **EXPERIMENTAL**, solo v1.18.0). El modelo C muestra
+   un aviso grande y la guía de configuración del puente. Deep-link: `?m=C`.
 2. Equipo: Heltec V3, Heltec V4, Xiao S3 WIO, T-Beam SX1262 (ESP32, flasheables por web) o RAK4631 (solo Modelo A, `.uf2` por arrastre).
 3. Rol: repeater / room server.
 4. Flashear (Web Serial) o descargar el binario, + instrucciones de configuración post-flasheo.
@@ -90,3 +92,7 @@ gh release create firmware-v1.18.0 -R Mesh-Chile/meshchile-msc-observer \
   | v1.17.1 | tag `repeater-v1.17.1` · `d929643` | rama `observer-firmware` · `8998409f` |
   | v1.17.0 | tag `repeater-v1.17.0` · `727fc05` | rama `observer-firmware` · `bb066870` |
   | v1.16.0 | tag `repeater-v1.16.0` · `07a3ca9` | rama `observer-firmware` · `df07083` |
+
+- **Modelo C (EXPERIMENTAL):** `./build-chile-firmware.sh --meshchan` → `prebuilt-meshchan/`,
+  pre-release `firmware-v1.18.0-bridge-exp1`. En `gen-firmwares-json.py` el modelo C solo aparece
+  en las versiones que tengan sus binarios (`hide_if_empty`).

@@ -39,6 +39,19 @@ header p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
 .note b{color:var(--fg)}
 #unsupported{display:none}
 
+/* modelo experimental */
+.exp-banner{border:2px solid var(--danger);background:repeating-linear-gradient(-45deg,#2a1212 0 14px,#231010 14px 28px);
+  border-radius:var(--r);padding:18px 20px;margin:0 0 22px;color:#f5c9c9;font-size:.92rem}
+.exp-banner[hidden]{display:none}
+.exp-title{font-size:clamp(2rem,7vw,3.4rem);font-weight:900;letter-spacing:.14em;line-height:1;
+  color:var(--danger);text-align:center;margin:2px 0 12px;text-shadow:0 2px 18px rgba(239,91,91,.35)}
+.exp-banner p{margin:6px 0}
+.exp-banner b,.exp-banner a{color:#fff}
+.exp-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:.62rem;
+  font-weight:800;letter-spacing:.08em;background:var(--danger);color:#fff;vertical-align:middle}
+.cfg h3{font-size:.95rem;margin:18px 0 6px;color:var(--fg)}
+.cfg ol{margin:6px 0 6px 18px;padding:0}
+
 /* stepper sections */
 .step{margin:0 0 26px}
 .step-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}

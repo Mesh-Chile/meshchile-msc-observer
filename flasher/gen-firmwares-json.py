@@ -9,6 +9,7 @@ Convención de nombres (la que producen los build.sh):
   Modelo A:  <Target>-<vX.Y.Z>-meshchile-<sha>-merged.bin   (ESP32)
              <Target>-<vX.Y.Z>-meshchile-<sha>.uf2          (RAK4631/nRF52)
   Modelo B:  <Target>_observer_mqtt-<vX.Y.Z>-meshchile-<sha>-merged.bin
+  Modelo C:  <Target>_observer_meshchan-<vX.Y.Z>-meshchile-bridge-<sha>-merged.bin  (EXPERIMENTAL)
 
 Uso:  ./gen-firmwares-json.py            # escribe firmwares.json
       ./gen-firmwares-json.py --check    # solo verifica que esté al día
@@ -46,6 +47,18 @@ MODELS = {
         "desc": "El nodo publica él mismo a MQTT por su propio WiFi, sin Raspberry Pi. Solo ESP32 (Heltec V3, Heltec V4, Xiao S3, T-Beam). Tras flashear, se configura WiFi + broker por consola serial.",
         "suffix": "_observer_mqtt",
     },
+    # EXPERIMENTAL: repetidor + observer + puente meshchan (repeater/firmware/meshchan/).
+    # Solo aparece en las versiones que tengan binarios; solo rol repeater.
+    "C": {
+        "name": "Repetidor + observer + puente",
+        "tag": "meshchan",
+        "desc": "Un solo equipo repite, observa y une tu isla con las demás por el canal (Public, #bots, #emergencias) usando su propio WiFi, sin Raspberry Pi ni PC. Solo Heltec V3, Heltec V4 y Xiao S3. EXPERIMENTAL: todavía no se ha probado en terreno.",
+        "suffix": "_observer_meshchan",
+        "roles": ["repeater"],
+        "devices": ["Heltec_v3", "heltec_v4", "Xiao_S3_WIO"],
+        "experimental": True,
+        "hide_if_empty": True,
+    },
 }
 
 # Versión -> notas para la UI. La primera de la lista es la recomendada (latest).
@@ -61,7 +74,7 @@ VERSIONS = [
 ]
 
 NAME_RE = re.compile(
-    r"^(?P<target>.+?)-(?P<ver>v\d+\.\d+\.\d+)-meshchile-(?P<sha>[0-9a-f]{7,10})(?P<merged>-merged)?\.(?P<ext>bin|uf2)$"
+    r"^(?P<target>.+?)-(?P<ver>v\d+\.\d+\.\d+)-meshchile(?:-bridge)?-(?P<sha>[0-9a-f]{7,10})(?P<merged>-merged)?\.(?P<ext>bin|uf2)$"
 )
 
 
@@ -106,10 +119,12 @@ def build():
         for mid, meta in MODELS.items():
             devices, shas = [], set()
             for prefix, dev in DEVICES:
-                if mid == "B" and not dev["flashable"]:
-                    continue  # el RAK4631 no lleva WiFi: no existe en el modelo B
+                if mid != "A" and not dev["flashable"]:
+                    continue  # el RAK4631 no lleva WiFi: no existe en los modelos B y C
+                if "devices" in meta and prefix not in meta["devices"]:
+                    continue
                 roles, missing = {}, False
-                for role in ROLES:
+                for role in meta.get("roles", ROLES):
                     target = f"{prefix}_{role}{meta['suffix']}"
                     hit = files.get((v["id"], target))
                     if not hit:
@@ -118,11 +133,15 @@ def build():
                     roles[role] = {"file": f"firmware/{hit[0]}"}
                     shas.add(hit[1])
                 if missing:
-                    print(f"  · falta {v['id']} modelo {mid}: {prefix} — equipo omitido", file=sys.stderr)
+                    if not meta.get("hide_if_empty"):
+                        print(f"  · falta {v['id']} modelo {mid}: {prefix} — equipo omitido", file=sys.stderr)
                     continue
                 devices.append({**dev, "roles": roles})
+            if meta.get("hide_if_empty") and not devices:
+                continue
             models.append({
                 "id": mid,
+                "experimental": bool(meta.get("experimental")),
                 "name": meta["name"],
                 "tag": meta["tag"],
                 "available": bool(devices),

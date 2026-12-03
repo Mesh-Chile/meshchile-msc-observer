@@ -16,6 +16,7 @@
       "models": [
         {
           "id": "A",
+          "experimental": false,
           "name": "Con Raspberry Pi",
           "tag": "meshcoretomqtt",
           "available": true,
@@ -100,6 +101,7 @@
         },
         {
           "id": "B",
+          "experimental": false,
           "name": "WiFi nativo (sin Pi)",
           "tag": "observer-mqtt",
           "available": true,
@@ -167,6 +169,53 @@
               }
             }
           ]
+        },
+        {
+          "id": "C",
+          "experimental": true,
+          "name": "Repetidor + observer + puente",
+          "tag": "meshchan",
+          "available": true,
+          "desc": "Un solo equipo repite, observa y une tu isla con las demás por el canal (Public, #bots, #emergencias) usando su propio WiFi, sin Raspberry Pi ni PC. Solo Heltec V3, Heltec V4 y Xiao S3. EXPERIMENTAL: todavía no se ha probado en terreno.",
+          "commit": "860011d2",
+          "devices": [
+            {
+              "id": "heltec_v3",
+              "name": "Heltec V3",
+              "chip": "ESP32-S3",
+              "chipFamily": "ESP32-S3",
+              "flashable": true,
+              "roles": {
+                "repeater": {
+                  "file": "firmware/Heltec_v3_repeater_observer_meshchan-v1.18.0-meshchile-bridge-860011d2-merged.bin"
+                }
+              }
+            },
+            {
+              "id": "heltec_v4",
+              "name": "Heltec V4",
+              "chip": "ESP32-S3",
+              "chipFamily": "ESP32-S3",
+              "flashable": true,
+              "roles": {
+                "repeater": {
+                  "file": "firmware/heltec_v4_repeater_observer_meshchan-v1.18.0-meshchile-bridge-860011d2-merged.bin"
+                }
+              }
+            },
+            {
+              "id": "xiao_s3",
+              "name": "Seeed Xiao S3 WIO",
+              "chip": "ESP32-S3",
+              "chipFamily": "ESP32-S3",
+              "flashable": true,
+              "roles": {
+                "repeater": {
+                  "file": "firmware/Xiao_S3_WIO_repeater_observer_meshchan-v1.18.0-meshchile-bridge-860011d2-merged.bin"
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -178,6 +227,7 @@
       "models": [
         {
           "id": "A",
+          "experimental": false,
           "name": "Con Raspberry Pi",
           "tag": "meshcoretomqtt",
           "available": true,
@@ -262,6 +312,7 @@
         },
         {
           "id": "B",
+          "experimental": false,
           "name": "WiFi nativo (sin Pi)",
           "tag": "observer-mqtt",
           "available": true,
@@ -340,6 +391,7 @@
       "models": [
         {
           "id": "A",
+          "experimental": false,
           "name": "Con Raspberry Pi",
           "tag": "meshcoretomqtt",
           "available": true,
@@ -424,6 +476,7 @@
         },
         {
           "id": "B",
+          "experimental": false,
           "name": "WiFi nativo (sin Pi)",
           "tag": "observer-mqtt",
           "available": true,
@@ -502,6 +555,7 @@
       "models": [
         {
           "id": "A",
+          "experimental": false,
           "name": "Con Raspberry Pi",
           "tag": "meshcoretomqtt",
           "available": true,
@@ -586,6 +640,7 @@
         },
         {
           "id": "B",
+          "experimental": false,
           "name": "WiFi nativo (sin Pi)",
           "tag": "observer-mqtt",
           "available": true,
