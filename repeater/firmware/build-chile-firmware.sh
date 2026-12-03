@@ -10,10 +10,15 @@
 #   MODO B (--observer) — fork agessaman/MeshCore rama observer-firmware, envs
 #                      *_observer_mqtt: el nodo publica solo por su WiFi.
 #                      Salida en ./prebuilt-observer/
+#   MODO C (--meshchan) — como B, fijado a un commit del fork, + el puente
+#                      meshchan (./meshchan/apply.sh): repetidor + observer +
+#                      bridge del canal en un solo equipo. Envs
+#                      *_repeater_observer_meshchan. Salida en ./prebuilt-meshchan/
 #
 # Uso:
 #   ./build-chile-firmware.sh                       # modo A, set por defecto (5 equipos x 2 roles)
 #   ./build-chile-firmware.sh --observer            # modo B, set por defecto (4 equipos x 2 roles)
+#   ./build-chile-firmware.sh --meshchan            # modo C, Heltec v4 + Heltec v3 + Xiao S3
 #   ./build-chile-firmware.sh Heltec_v3_repeater    # targets a medida
 #   REF=repeater-v1.16.0 FW_VERSION=v1.16.0-meshchile ./build-chile-firmware.sh   # otra version
 #
@@ -30,8 +35,18 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 
 MODE="${MODE:-A}"
 if [ "${1:-}" = "--observer" ] || [ "${1:-}" = "-B" ]; then MODE=B; shift; fi
+if [ "${1:-}" = "--meshchan" ] || [ "${1:-}" = "-C" ]; then MODE=C; shift; fi
 
-if [ "$MODE" = "B" ]; then
+if [ "$MODE" = "C" ]; then
+  # Modelo C — fork observer FIJADO a un commit (no la rama móvil) + meshchan.
+  REPO_URL="${REPO_URL:-https://github.com/agessaman/MeshCore}"
+  REF="${REF:-860011d2dc4d01ecc3719f795821e4a755970a53}"
+  FW_VERSION="${FW_VERSION:-v1.18.0-meshchile-bridge}"
+  OUT="${OUT:-$HERE/prebuilt-meshchan}"
+  WORK="${WORK:-$HERE/.build-meshchan}"
+  DEFAULT_TARGETS="heltec_v4_repeater_observer_meshchan Heltec_v3_repeater_observer_meshchan \
+Xiao_S3_WIO_repeater_observer_meshchan"
+elif [ "$MODE" = "B" ]; then
   # Modelo B — uplink WiFi nativo (fork observer). Solo ESP32 (el RAK4631 no lleva WiFi).
   REPO_URL="${REPO_URL:-https://github.com/agessaman/MeshCore}"
   REF="${REF:-observer-firmware}"
@@ -70,7 +85,8 @@ echo "==> Targets: $TARGETS"
 
 docker run --rm \
   -e REPO_URL="$REPO_URL" -e REF="$REF" -e FW_VERSION="$FW_VERSION" \
-  -e CHILE_FLAGS="$CHILE_FLAGS" -e TARGETS="$TARGETS" \
+  -e CHILE_FLAGS="$CHILE_FLAGS" -e TARGETS="$TARGETS" -e MODE="$MODE" \
+  -v "$HERE/meshchan":/meshchan:ro \
   -v "$WORK":/work -v "$OUT":/out -w /work python:3.12-bookworm bash -c '
 set -euo pipefail
 export PLATFORMIO_CORE_DIR=/work/.pio-core
@@ -84,8 +100,14 @@ if [ -d MeshCore ]; then
     cd /work && rm -rf MeshCore
   fi
 fi
-[ -d /work/MeshCore ] || { cd /work && git clone -q --depth 50 --branch "$REF" "$REPO_URL" MeshCore; }
+# init + fetch en vez de clone --branch: así REF puede ser rama, tag o commit.
+if [ ! -d /work/MeshCore ]; then
+  git init -q /work/MeshCore && cd /work/MeshCore && git remote add origin "$REPO_URL"
+  git fetch -q --depth 50 origin "$REF" && git checkout -q -f FETCH_HEAD
+fi
 cd /work/MeshCore
+git log -1 --format="==> fuente: %h %s"
+[ "$MODE" = "C" ] && bash /meshchan/apply.sh /work/MeshCore
 mkdir -p out
 # Frecuencia de Chile: edita el valor base (idempotente).
 sed -i "s/-D LORA_FREQ=869\.618/-D LORA_FREQ=927.875/" platformio.ini

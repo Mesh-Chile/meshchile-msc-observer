@@ -1,0 +1,132 @@
+diff --git a/examples/simple_repeater/MyMesh.cpp b/examples/simple_repeater/MyMesh.cpp
+index 77d9a7b2..5a1b398b 100644
+--- a/examples/simple_repeater/MyMesh.cpp
++++ b/examples/simple_repeater/MyMesh.cpp
+@@ -1151,6 +1151,10 @@ void MyMesh::begin(FILESYSTEM *fs) {
+   _fs = fs;
+   // load persisted prefs
+   _cli.loadPrefs(_fs);
++#ifdef WITH_MESHCHAN
++  // ANTES de levantar el observer: decide si reserva una conexión TLS para el hub.
++  _meshchan.begin(_fs, this, this, self_id.pub_key);
++#endif
+ 
+ #ifdef SIM_WIFI_SSID
+   // Emulator builds (Wokwi) boot with fresh NVS every run. Seed WiFi so the
+@@ -1628,6 +1632,9 @@ void MyMesh::buildStatsJson(char* buf, size_t buf_size) {
+ #endif
+ 
+ void MyMesh::handleCommand(uint32_t sender_timestamp, char *command, char *reply) {
++#ifdef WITH_MESHCHAN
++  if (!region_load_active && _meshchan.handleCommand(sender_timestamp, command, reply)) return;
++#endif
+   if (region_load_active) {
+     if (StrHelper::isBlank(command)) {  // empty/blank line, signal to terminate 'load' operation
+       region_map = temp_map;  // copy over the temp instance as new current map
+@@ -1859,6 +1866,9 @@ void MyMesh::loop() {
+ #ifdef WITH_MQTT_BRIDGE
+   _alerter.onLoop(now);
+ #endif
++#ifdef WITH_MESHCHAN
++  _meshchan.loop();
++#endif
+ 
+ #if defined(WITH_MQTT_NEIGHBORS)
+   // Two-stage periodic neighbors publication:
+diff --git a/examples/simple_repeater/MyMesh.h b/examples/simple_repeater/MyMesh.h
+index 16e29f02..1f35576b 100644
+--- a/examples/simple_repeater/MyMesh.h
++++ b/examples/simple_repeater/MyMesh.h
+@@ -53,6 +53,10 @@
+ #include <helpers/RoutingPolicy.h>
+ #include "RateLimiter.h"
+ 
++#ifdef WITH_MESHCHAN
++#include "helpers/meshchan/MeshchanBridge.h"   // MeshChile: puente meshchan
++#endif
++
+ 
+ struct RepeaterStats {
+   uint16_t batt_milli_volts;
+@@ -95,6 +99,9 @@ class MyMesh : public mesh::Mesh, public CommonCLICallbacks
+ #ifdef WITH_WEBCONFIG
+     , public WebConfigServer::Callbacks
+ #endif
++#ifdef WITH_MESHCHAN
++    , public MeshchanHost
++#endif
+ {
+   FILESYSTEM* _fs;
+   uint32_t last_millis;
+@@ -147,6 +154,9 @@ class MyMesh : public mesh::Mesh, public CommonCLICallbacks
+ #ifdef WITH_MQTT_BRIDGE
+   AlertReporter _alerter;
+ #endif
++#ifdef WITH_MESHCHAN
++  MeshchanBridge _meshchan;
++#endif
+ #ifdef WITH_WEBCONFIG
+   WebConfigServer* _webconfig = NULL;  // heap-allocated while running, freed on stop
+   bool _wc_batch_active = false;       // coalesce bridge restarts during a config batch
+@@ -272,6 +282,15 @@ protected:
+   void onPeerDataRecv(mesh::Packet* packet, uint8_t type, int sender_idx, const uint8_t* secret, uint8_t* data, size_t len) override;
+   bool onPeerPathRecv(mesh::Packet* packet, int sender_idx, const uint8_t* secret, uint8_t* path, uint8_t path_len, uint8_t extra_type, uint8_t* extra, uint8_t extra_len) override;
+   void onControlDataRecv(mesh::Packet* packet) override;
++#ifdef WITH_MESHCHAN
++  // El repetidor solo descifra los canales que puentea meshchan.
++  int searchChannelsByHash(const uint8_t* hash, mesh::GroupChannel channels[], int max_matches) override {
++    return _meshchan.searchChannelsByHash(hash, channels, max_matches);
++  }
++  void onGroupDataRecv(mesh::Packet* packet, uint8_t type, const mesh::GroupChannel& channel, uint8_t* data, size_t len) override {
++    _meshchan.onGroupData(packet, type, channel, data, len);
++  }
++#endif
+ 
+   void sendFloodReply(mesh::Packet* packet, unsigned long delay_millis, uint8_t path_hash_size);
+ 
+@@ -293,6 +312,14 @@ public:
+ #endif
+   }
+   void sendNodeDiscoverReq();
++#ifdef WITH_MESHCHAN
++  // MeshchanHost
++  const char* meshchanNodeName() override { return _prefs.node_name; }
++  void meshchanFlood(mesh::Packet* pkt) override {
++    sendFloodScoped(default_scope, pkt, 0, _prefs.path_hash_mode + 1);   // mismo alcance que los adverts
++  }
++  void meshchanReboot() override { _cli.getBoard()->reboot(); }
++#endif
+   const char* getFirmwareVer() override { return FIRMWARE_VERSION; }
+   const char* getBuildDate() override { return FIRMWARE_BUILD_DATE; }
+   const char* getRole() override { return FIRMWARE_ROLE; }
+diff --git a/src/helpers/bridges/MQTTBridge.cpp b/src/helpers/bridges/MQTTBridge.cpp
+index e71c2407..244e1ce1 100644
+--- a/src/helpers/bridges/MQTTBridge.cpp
++++ b/src/helpers/bridges/MQTTBridge.cpp
+@@ -1,5 +1,8 @@
+ #include "MQTTBridge.h"
+ #include "MQTTErrorLabels.h"
++#ifdef WITH_MESHCHAN
++#include "../meshchan/MeshchanBridge.h"   // MeshChile: reserva de conexión TLS
++#endif
+ #include "../WifiPowerSavePolicy.h"
+ #include "../MQTTConnectionPolicy.h"
+ #include "../NtpValidation.h"
+@@ -440,10 +443,15 @@ int MQTTBridge::getMaxActiveSlots() {
+   // 3 concurrent connections would exhaust internal heap, so cap at 2; with
+   // PSRAM cap at 5 (6 configurable but 5 active max).
+ #if defined(ESP_PLATFORM) && defined(BOARD_HAS_PSRAM)
+-  return psramFound() ? 5 : 2;
++  int max_slots = psramFound() ? 5 : 2;
+ #else
+-  return 2;
++  int max_slots = 2;
++#endif
++#ifdef WITH_MESHCHAN
++  // MeshChile: el puente meshchan usa una de esas conexiones TLS.
++  max_slots -= MeshchanBridge::reservedTlsSlots();
+ #endif
++  return max_slots;
+ }
+ 
+ bool MQTTBridge::stopUnprovenLatched() { return s_stop_unproven; }

@@ -13,6 +13,7 @@ __pycache__/
 # Artefactos de build de firmware (se regeneran con los scripts)
 .build/
 .build-observer/
+.build-meshchan/
 .pio/
 node_modules/
 *.tgz
@@ -26,3 +27,4 @@ repeater/firmware/prebuilt/*.bin
 repeater/firmware/prebuilt/*.uf2
 repeater/firmware/prebuilt/*.zip
 repeater/firmware/prebuilt-observer/*.bin
+repeater/firmware/prebuilt-meshchan/*.bin

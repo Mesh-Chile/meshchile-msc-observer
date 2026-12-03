@@ -14,6 +14,10 @@ ninguna anterior):
 | v1.17.0 | tag `repeater-v1.17.0` · `727fc05` | rama `observer-firmware` · `bb066870` |
 | v1.16.0 | tag `repeater-v1.16.0` · `07a3ca9` | rama `observer-firmware` · `df07083` |
 
+**Modelo C (EXPERIMENTAL):** repetidor + observer + **puente meshchan** del canal en un
+solo equipo (Heltec V3, Heltec V4, Xiao S3; solo repeater), sobre el fork observer
+fijado a `860011d2`. Pre-release `firmware-v1.18.0-bridge-exp1`. Ver [`meshchan/`](meshchan/).
+
 ## Preset horneado
 
 | Parámetro | Valor |
@@ -68,6 +72,7 @@ password <tu-clave>
 ```bash
 ./build-chile-firmware.sh                      # Modelo A, set por defecto (10 firmwares) -> prebuilt/
 ./build-chile-firmware.sh --observer           # Modelo B (fork observer WiFi)  -> prebuilt-observer/
+./build-chile-firmware.sh --meshchan           # Modelo C (observer + puente, EXPERIMENTAL) -> prebuilt-meshchan/
 ./build-chile-firmware.sh Heltec_v3_repeater   # un target puntual
 
 # otra version (tag upstream + etiqueta que va en el nombre del archivo)

@@ -1,0 +1,267 @@
+{
+  "firmware_max_text_len": 160,
+  "format_injection": [
+    {
+      "island": "CCP",
+      "max": 178,
+      "out": "[CCP] juan: alguien copia en la zona sur?",
+      "sender": "juan",
+      "sender_id": "fac180abf4d2",
+      "text": "alguien copia en la zona sur?"
+    },
+    {
+      "island": "SCL",
+      "max": 178,
+      "out": "[SCL] juan: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "sender": "juan",
+      "sender_id": "id",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "island": "SCL",
+      "max": 178,
+      "out": "[SCL] fac180abf4d2: hola",
+      "sender": "",
+      "sender_id": "fac180abf4d2ffff",
+      "text": "hola"
+    },
+    {
+      "island": "SCL",
+      "max": 178,
+      "out": "[SCL] hola",
+      "sender": "",
+      "sender_id": "",
+      "text": "hola"
+    },
+    {
+      "island": "SCL",
+      "max": 178,
+      "out": "[SCL] juan: hola",
+      "sender": "  juan  ",
+      "sender_id": "x",
+      "text": "hola"
+    },
+    {
+      "island": "CJC",
+      "max": 40,
+      "out": "[CJC] Ñandú: ññññññññññññ",
+      "sender": "Ñandú",
+      "sender_id": "x",
+      "text": "ñññññññññññññññññññññññññññññññññññññññññññ"
+    },
+    {
+      "island": "CCP",
+      "max": 145,
+      "out": "[CCP] juan: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "sender": "juan",
+      "sender_id": "fac1",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  ],
+  "generator": "bridge-msc examples/vectores.rs",
+  "id_bucket_secs": 30,
+  "message_id": [
+    {
+      "channel": "publica",
+      "id": "b6b57d0c3127c7a3",
+      "id_previo": "8d82ee4d107b9cf1",
+      "sender_id": "fac180abf4d2",
+      "text": "hola",
+      "ts": 1756742400
+    },
+    {
+      "channel": "Public",
+      "id": "874a7fb047365b74",
+      "id_previo": "366b153d13fa3a5a",
+      "sender_id": "n3v-mscmov01",
+      "text": "@[cl-bridge] recibido ",
+      "ts": 1788325073
+    },
+    {
+      "channel": "Public",
+      "id": "7341f6a4397094a0",
+      "id_previo": "73f5860954ea8930",
+      "sender_id": "n3v-mscmov01",
+      "text": "@[cl-bridge] recibido",
+      "ts": 1788325073
+    },
+    {
+      "channel": "a:b",
+      "id": "21a71344f3be6a0c",
+      "id_previo": "21a71344f3be6a0c",
+      "sender_id": "c",
+      "text": "d",
+      "ts": 0
+    },
+    {
+      "channel": "a",
+      "id": "5e9fc928cd248fed",
+      "id_previo": "5e9fc928cd248fed",
+      "sender_id": "b:c",
+      "text": "d",
+      "ts": 0
+    },
+    {
+      "channel": "c",
+      "id": "3b4c65cc84df8fbf",
+      "id_previo": "9d81f0d114c155bf",
+      "sender_id": "s",
+      "text": "t",
+      "ts": 1756000019
+    },
+    {
+      "channel": "c",
+      "id": "56f41d01f5ad47ed",
+      "id_previo": "3b4c65cc84df8fbf",
+      "sender_id": "s",
+      "text": "t",
+      "ts": 1756000020
+    },
+    {
+      "channel": "c",
+      "id": "f9af24e26260f016",
+      "id_previo": "f9af24e26260f016",
+      "sender_id": "s",
+      "text": "t",
+      "ts": 0
+    },
+    {
+      "channel": "bots",
+      "id": "e025734f24f250a2",
+      "id_previo": "8b10df7dcae401fd",
+      "sender_id": "",
+      "text": "",
+      "ts": 1800000000
+    },
+    {
+      "channel": "emergencias",
+      "id": "f1d26241f083d3cd",
+      "id_previo": "5bb5bfb943c25feb",
+      "sender_id": "Ñandú",
+      "text": "sismo 5,2 — ¿alguien sintió? 🌋",
+      "ts": 1800000017
+    }
+  ],
+  "presupuesto_texto": [
+    {
+      "configured": 178,
+      "node_name": "n3v-msc-tlora",
+      "out": 145
+    },
+    {
+      "configured": 80,
+      "node_name": "n3v-msc-tlora",
+      "out": 80
+    },
+    {
+      "configured": 178,
+      "node_name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "out": 1
+    },
+    {
+      "configured": 178,
+      "node_name": "cl-bridge",
+      "out": 149
+    },
+    {
+      "configured": 178,
+      "node_name": "",
+      "out": 158
+    }
+  ],
+  "protocol_version": 1,
+  "split_sender": [
+    {
+      "nick": "n3v1l",
+      "raw": "n3v1l: hola",
+      "text": "hola"
+    },
+    {
+      "nick": "n3v1l",
+      "raw": "n3v1l: ojo: esto es una prueba",
+      "text": "ojo: esto es una prueba"
+    },
+    {
+      "nick": null,
+      "raw": "hola a todos",
+      "text": "hola a todos"
+    },
+    {
+      "nick": "n3v-mscmov01",
+      "raw": "n3v-mscmov01: @[cl-bridge] recibido ",
+      "text": "@[cl-bridge] recibido "
+    },
+    {
+      "nick": "juan",
+      "raw": "juan:   hola",
+      "text": "  hola"
+    },
+    {
+      "nick": "juan",
+      "raw": "juan:hola",
+      "text": "hola"
+    },
+    {
+      "nick": null,
+      "raw": "  hola  ",
+      "text": "  hola  "
+    },
+    {
+      "nick": null,
+      "raw": "esta es una frase bastante larga que igual trae: dos puntos al medio",
+      "text": "esta es una frase bastante larga que igual trae: dos puntos al medio"
+    },
+    {
+      "nick": "un nick con espacios",
+      "raw": "un nick con espacios: hola",
+      "text": "hola"
+    },
+    {
+      "nick": null,
+      "raw": ": sin nick",
+      "text": ": sin nick"
+    },
+    {
+      "nick": "Ñandú 🌋",
+      "raw": "Ñandú 🌋: texto",
+      "text": "texto"
+    },
+    {
+      "nick": null,
+      "raw": "",
+      "text": ""
+    }
+  ],
+  "truncate_bytes": [
+    {
+      "max": 5,
+      "out": "ññ",
+      "s": "ñññññ"
+    },
+    {
+      "max": 4,
+      "out": "ññ",
+      "s": "ñññññ"
+    },
+    {
+      "max": 10,
+      "out": "hola",
+      "s": "hola"
+    },
+    {
+      "max": 0,
+      "out": "",
+      "s": "hola"
+    },
+    {
+      "max": 5,
+      "out": "🌋",
+      "s": "🌋🌋"
+    },
+    {
+      "max": 6,
+      "out": "abc",
+      "s": "abc🌋"
+    }
+  ]
+}
