@@ -27,7 +27,7 @@
 #
 # Requiere Docker. Ver la lista completa de targets con:
 #   docker run --rm python:3.12-bookworm bash -c 'pip -q install platformio; \
-#     git clone --depth 1 -b repeater-v1.18.0 https://github.com/meshcore-dev/MeshCore m; \
+#     git clone --depth 1 -b repeater-v1.19.0 https://github.com/meshcore-dev/MeshCore m; \
 #     cd m; pio project config | grep env: | sed s/env://'
 set -euo pipefail
 
@@ -40,8 +40,8 @@ if [ "${1:-}" = "--meshchan" ] || [ "${1:-}" = "-C" ]; then MODE=C; shift; fi
 if [ "$MODE" = "C" ]; then
   # Modelo C — fork observer FIJADO a un commit (no la rama móvil) + meshchan.
   REPO_URL="${REPO_URL:-https://github.com/agessaman/MeshCore}"
-  REF="${REF:-860011d2dc4d01ecc3719f795821e4a755970a53}"
-  FW_VERSION="${FW_VERSION:-v1.18.0-meshchile-bridge}"
+  REF="${REF:-896655d48d0ff927783f1f5dd0c0a5c9bbeeb8ec}"
+  FW_VERSION="${FW_VERSION:-v1.19.0-meshchile-bridge}"
   OUT="${OUT:-$HERE/prebuilt-meshchan}"
   WORK="${WORK:-$HERE/.build-meshchan}"
   DEFAULT_TARGETS="heltec_v4_repeater_observer_meshchan Heltec_v3_repeater_observer_meshchan \
@@ -50,7 +50,7 @@ elif [ "$MODE" = "B" ]; then
   # Modelo B — uplink WiFi nativo (fork observer). Solo ESP32 (el RAK4631 no lleva WiFi).
   REPO_URL="${REPO_URL:-https://github.com/agessaman/MeshCore}"
   REF="${REF:-observer-firmware}"
-  FW_VERSION="${FW_VERSION:-v1.18.0-meshchile}"
+  FW_VERSION="${FW_VERSION:-v1.19.0-meshchile}"
   OUT="${OUT:-$HERE/prebuilt-observer}"
   WORK="${WORK:-$HERE/.build-observer}"
   DEFAULT_TARGETS="Heltec_v3_repeater_observer_mqtt Heltec_v3_room_server_observer_mqtt \
@@ -60,8 +60,8 @@ Tbeam_SX1262_repeater_observer_mqtt Tbeam_SX1262_room_server_observer_mqtt"
 else
   # Modelo A — nodo + Raspberry Pi (meshcoretomqtt). Incluye el RAK4631 (.uf2).
   REPO_URL="${REPO_URL:-https://github.com/meshcore-dev/MeshCore}"
-  REF="${REF:-repeater-v1.18.0}"          # commit 81dbae5
-  FW_VERSION="${FW_VERSION:-v1.18.0-meshchile}"
+  REF="${REF:-repeater-v1.19.0}"          # commit a292187
+  FW_VERSION="${FW_VERSION:-v1.19.0-meshchile}"
   OUT="${OUT:-$HERE/prebuilt}"
   WORK="${WORK:-$HERE/.build}"
   DEFAULT_TARGETS="Heltec_v3_repeater Heltec_v3_room_server \

@@ -120,7 +120,8 @@ que no rompe la deduplicación entre bridges.
 ## Pendiente
 
 - **Publicado como EXPERIMENTAL** en el flasher (modelo C, `?m=C`) y en el
-  pre-release `firmware-v1.18.0-bridge-exp1`, para que lo prueben voluntarios.
+  pre-release `firmware-v1.19.0-bridge-exp2` (sobre MeshCore v1.19.0, fork `896655d4`;
+  el `firmware-v1.18.0-bridge-exp1` sigue publicado), para que lo prueben voluntarios.
 - Probar en placa (no hay ninguna disponible al 2026-12-02): conexión al hub,
   las dos direcciones, heap libre con TLS en una Heltec v3 real.
 - Room server: mismo módulo, otro ejemplo del fork.

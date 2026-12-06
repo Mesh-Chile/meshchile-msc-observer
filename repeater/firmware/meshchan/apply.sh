@@ -11,7 +11,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TREE="${1:?uso: apply.sh <ruta/al/MeshCore>}"
-FORK_SHA=860011d2   # observer-firmware usado para v1.18.0-meshchile (modelo B)
+FORK_SHA=896655d4   # observer-firmware usado para v1.19.0-meshchile (modelo B)
 
 [ -f "$TREE/examples/simple_repeater/MyMesh.cpp" ] || { echo "!! $TREE no parece un árbol de MeshCore"; exit 1; }
 

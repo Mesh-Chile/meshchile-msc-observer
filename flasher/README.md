@@ -7,10 +7,10 @@ vía [ESP Web Tools](https://esphome.github.io/esp-web-tools/) (vendoreado, sin 
 
 ## Flujo
 
-0. **Versión** del firmware (selector arriba a la derecha): `v1.18.0` (última, por defecto),
-   `v1.17.1`, `v1.17.0` o `v1.16.0` (la que corre buena parte de la red). Deep-link: `?v=v1.16.0`.
+0. **Versión** del firmware (selector arriba a la derecha): `v1.19.0` (última, por defecto),
+   `v1.18.0`, `v1.17.1`, `v1.17.0` o `v1.16.0` (la que corre buena parte de la red). Deep-link: `?v=v1.16.0`.
 1. Modelo: **A** (con Raspberry Pi / meshcoretomqtt), **B** (WiFi nativo, sin Pi) o **C**
-   (repetidor + observer + puente meshchan, **EXPERIMENTAL**, solo v1.18.0). El modelo C muestra
+   (repetidor + observer + puente meshchan, **EXPERIMENTAL**, v1.19.0 y v1.18.0). El modelo C muestra
    un aviso grande y la guía de configuración del puente. Deep-link: `?m=C`.
 2. Equipo: Heltec V3, Heltec V4, Xiao S3 WIO, T-Beam SX1262 (ESP32, flasheables por web) o RAK4631 (solo Modelo A, `.uf2` por arrastre).
 3. Rol: repeater / room server.
@@ -61,20 +61,20 @@ Las versiones **conviven**: el selector las ofrece todas y nunca se borra la ant
 ```bash
 # 1. compilar las dos variantes (Docker + PlatformIO)
 cd ../repeater/firmware
-REF=repeater-v1.18.0 FW_VERSION=v1.18.0-meshchile ./build-chile-firmware.sh
-FW_VERSION=v1.18.0-meshchile ./build-chile-firmware.sh --observer   # fork observer
+REF=repeater-v1.19.0 FW_VERSION=v1.19.0-meshchile ./build-chile-firmware.sh
+REF=896655d48d0ff927783f1f5dd0c0a5c9bbeeb8ec FW_VERSION=v1.19.0-meshchile ./build-chile-firmware.sh --observer   # fork observer, fijado
 
 # 2. copiar los flasheables al flasher y regenerar checksums
-cp prebuilt/*v1.18.0*-merged.bin prebuilt/*v1.18.0*.uf2 \
-   prebuilt-observer/*v1.18.0*-merged.bin ../../flasher/firmware/
+cp prebuilt/*v1.19.0*-merged.bin prebuilt/*v1.19.0*.uf2 \
+   prebuilt-observer/*v1.19.0*-merged.bin ../../flasher/firmware/
 (cd ../../flasher/firmware && sha256sum $(ls *.bin *.uf2 | sort) > SHA256SUMS.txt)
 
 # 3. agregar la versión a VERSIONS en gen-firmwares-json.py y regenerar
 cd ../../flasher && ./gen-firmwares-json.py
 
 # 4. publicar el release con los binarios y desplegar
-gh release create firmware-v1.18.0 -R Mesh-Chile/meshchile-msc-observer \
-  ../repeater/firmware/prebuilt/*v1.18.0* ../repeater/firmware/prebuilt-observer/*v1.18.0*
+gh release create firmware-v1.19.0 -R Mesh-Chile/meshchile-msc-observer \
+  ../repeater/firmware/prebuilt/*v1.19.0* ../repeater/firmware/prebuilt-observer/*v1.19.0*
 ```
 
 `gen-firmwares-json.py --check` falla si el JSON quedó desincronizado de `firmware/`.
@@ -88,11 +88,13 @@ gh release create firmware-v1.18.0 -R Mesh-Chile/meshchile-msc-observer \
 
   | Versión | Modelo A (upstream MeshCore) | Modelo B (fork observer) |
   |---|---|---|
-  | **v1.18.0** (última) | tag `repeater-v1.18.0` · `81dbae5` | rama `observer-firmware` · `860011d2` |
+  | **v1.19.0** (última) | tag `repeater-v1.19.0` · `a292187` | rama `observer-firmware` · `896655d4` |
+  | v1.18.0 | tag `repeater-v1.18.0` · `81dbae5` | rama `observer-firmware` · `860011d2` |
   | v1.17.1 | tag `repeater-v1.17.1` · `d929643` | rama `observer-firmware` · `8998409f` |
   | v1.17.0 | tag `repeater-v1.17.0` · `727fc05` | rama `observer-firmware` · `bb066870` |
   | v1.16.0 | tag `repeater-v1.16.0` · `07a3ca9` | rama `observer-firmware` · `df07083` |
 
 - **Modelo C (EXPERIMENTAL):** `./build-chile-firmware.sh --meshchan` → `prebuilt-meshchan/`,
-  pre-release `firmware-v1.18.0-bridge-exp1`. En `gen-firmwares-json.py` el modelo C solo aparece
+  pre-releases `firmware-v1.19.0-bridge-exp2` (fork `896655d4`) y
+  `firmware-v1.18.0-bridge-exp1` (fork `860011d2`). En `gen-firmwares-json.py` el modelo C solo aparece
   en las versiones que tengan sus binarios (`hide_if_empty`).

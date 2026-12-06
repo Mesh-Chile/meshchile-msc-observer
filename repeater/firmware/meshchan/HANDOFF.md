@@ -14,10 +14,10 @@ que hacemos con el observer.
 | | |
 |---|---|
 | Código | `repeater/firmware/meshchan/` (commit `0aa2379`) |
-| Flasher | modelo C **EXPERIMENTAL** en v1.18.0, `https://flasher-msc.meshchile.cl/?m=C` (commit `fb2ea98`) |
-| Release | pre-release [`firmware-v1.18.0-bridge-exp1`](https://github.com/Mesh-Chile/meshchile-msc-observer/releases/tag/firmware-v1.18.0-bridge-exp1) |
+| Flasher | modelo C **EXPERIMENTAL** en v1.19.0 y v1.18.0, `https://flasher-msc.meshchile.cl/?m=C` (commit `fb2ea98`) |
+| Release | pre-release [`firmware-v1.19.0-bridge-exp2`](https://github.com/Mesh-Chile/meshchile-msc-observer/releases/tag/firmware-v1.19.0-bridge-exp2) (antes: [`firmware-v1.18.0-bridge-exp1`](https://github.com/Mesh-Chile/meshchile-msc-observer/releases/tag/firmware-v1.18.0-bridge-exp1)) |
 | Equipos | Heltec V4, Heltec V3, Xiao S3 WIO; solo rol repeater |
-| Base | fork `agessaman/MeshCore` (`observer-firmware`) fijado a `860011d2` |
+| Base | fork `agessaman/MeshCore` (`observer-firmware`) fijado a `896655d4` (v1.19.0; exp1 usaba `860011d2`) |
 | Pruebas | 123/123 en el PC (incluye conformidad con `bridge-msc`); compila en las 3 placas |
 | **En placa** | **NO probado.** No había placas disponibles |
 
